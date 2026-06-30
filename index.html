@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+<title>ISOMETRIC BATTLE GROUND — battle royale</title>
+<link rel="icon" href="assets/favicon.ico?v=4" sizes="any" />
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=4" />
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png?v=4" />
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=4" />
+<meta name="description" content="ISOMETRIC BATTLE GROUND — an isometric battle royale. Drop, loot, and be the last gunman standing. $IMBG on Solana." />
+<meta property="og:title" content="ISOMETRIC BATTLE GROUND — Battle Royale" />
+<meta property="og:description" content="Drop · Loot · Be the last gunman standing. $IMBG on Solana." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://imbattlegrounds.xyz" />
+<link rel="canonical" href="https://imbattlegrounds.xyz" />
+<meta property="og:image" content="assets/og-image.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="ISOMETRIC BATTLE GROUND — Battle Royale" />
+<meta name="twitter:description" content="Drop · Loot · Be the last gunman standing. $IMBG on Solana." />
+<meta name="twitter:image" content="assets/og-image.png" />
+<link rel="stylesheet" href="css/gamefont.css" />
+<link rel="stylesheet" href="css/style.css?v=7" />
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<!-- HERO / TITLE -->
+<div id="hero" class="overlay">
+  <!-- cross-fading image backgrounds (BG1 ⇄ BG2) -->
+  <div class="heroBg">
+    <div class="heroBgImg bg1"></div>
+    <div class="heroBgImg bg2"></div>
+    <div class="heroScrim"></div>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav class="heroNav">
+    <div class="navLeft">
+      <img class="navLogo" src="assets/newlogo.png" alt="IMBG" />
+      <a class="navLink" id="heroDocsBtn">📜 DOCS</a>
+      <a class="navLink" id="heroGearBtn">📦 EQUIPMENT</a>
+      <a class="navLink" id="lbBtn">🏆 RANKS</a>
+    </div>
+    <div class="navRight">
+      <span class="navSoc">
+        <a class="soc" id="socX" href="https://x.com/imbattlegrounds" target="_blank" rel="noopener" title="X (Twitter)" aria-label="X"><svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M18.244 2H21.5l-7.5 8.57L23 22h-6.844l-5.36-7.01L4.66 22H1.4l8.02-9.17L1 2h7.02l4.84 6.41L18.244 2Zm-1.2 18h1.9L7.04 4h-2.03l12.034 16Z"/></svg></a>
+        <a class="soc" id="socTg" href="https://t.me/imbattlegrounds" target="_blank" rel="noopener" title="Telegram" aria-label="Telegram"><svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M21.94 4.4 18.9 19.1c-.23 1.02-.84 1.27-1.7.79l-4.7-3.46-2.27 2.18c-.25.25-.46.46-.94.46l.33-4.78 8.7-7.86c.38-.34-.08-.53-.59-.19L6.78 13.2l-4.64-1.45c-1-.32-1.03-1 .21-1.49l18.14-6.99c.84-.31 1.57.2 1.45 1.13Z"/></svg></a>
+        <a class="soc" id="socGh" href="https://github.com/imbattlegrounds" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub"><svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49l-.01-1.7c-2.78.62-3.37-1.22-3.37-1.22-.46-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.36 1.12 2.93.86.09-.67.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.3 9.3 0 0 1 12 6.84c.85 0 1.71.12 2.51.34 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.8-4.57 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.6.69.49A10.03 10.03 0 0 0 22 12.25C22 6.58 17.52 2 12 2Z"/></svg></a>
+      </span>
+    </div>
+  </nav>
+
+  <!-- CENTER: big logo + play -->
+  <div class="heroInner">
+    <canvas id="heroFx" width="680" height="200" style="display:none"></canvas>
+    <img class="heroLogoImg" src="assets/logofont.png?v=4" alt="ISOMETRIC BATTLE GROUND" />
+    <button class="btn heroPlay" id="playBtn">PLAY ►</button>
+    <div class="tokenRow">
+      <span class="navCa">CA: <b class="tkCa" id="tkCa">COMINGSOON</b> &nbsp;·&nbsp; <span id="tkLaunch">LAUNCH · JUL 5, 2026</span></span>
+      <button class="tkbtn" id="copyBtn">COPY</button>
+      <button class="btn navBuy" id="buyBtn">BUY $IMBG ►</button>
+      <div class="tkToast" id="tkToast"></div>
+    </div>
+    <div class="heroDesc">BATTLE ROYALE · DROP · LOOT · BE THE LAST GUNMAN STANDING</div>
+  </div>
+</div>
+
+<!-- INTRO CONVERSATION (after PLAY, before character creator) -->
+<div id="intro" class="overlay" style="display:none">
+  <div class="bgfx"><span></span><span></span><span></span></div>
+  <div class="introChat">
+    <div class="introAvatar"><canvas id="talkerCanvas" width="220" height="240"></canvas></div>
+    <div class="introBubble">
+      <div class="introName" id="introName">COMMANDER</div>
+      <div class="introText" id="introText"></div>
+      <div class="introDots" id="introDots"></div>
+      <div class="introBtns">
+        <button class="btn alt" id="introSkip">SKIP ⏭</button>
+        <button class="btn" id="introNext">NEXT ►</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MENU / CHARACTER CREATOR -->
+<div id="menu" class="overlay">
+  <div class="bgfx"><span></span><span></span><span></span></div>
+  <div class="menuInner">
+    <div class="brand">
+      <div class="crTitle" id="crTitle">YOUR <span>PROFILE</span></div>
+      <div class="tag" id="crTag">customize your gunman · check your tier &amp; $IMBG</div>
+    </div>
+    <div class="profileBar">
+      <span class="rankBadge" id="rankBadge"></span>
+      <span class="puxHero" id="puxHero">💎 0 $IMBG</span>
+      <span class="idBadge" id="idBadge"></span>
+      <button class="claimHero" id="profileShopBtn">🛒 SHOP</button>
+      <button class="claimHero" id="petsBtn">🐾 PETS</button>
+      <button class="claimHero" id="claimBtn">🎁 CLAIM $IMBG</button>
+      <button class="claimHero" id="logoutBtn">🚪 LOGOUT</button>
+    </div>
+
+    <div class="creator">
+      <div class="previewBox">
+        <div class="previewBadge">YOUR GUNMAN</div>
+        <canvas id="previewCanvas"></canvas>
+        <div class="previewHint">⟳ drag to rotate</div>
+      </div>
+
+      <div class="panel">
+        <div class="field"><label>CALL SIGN <span style="color:var(--danger)">*</span></label><input id="pname" maxlength="12" placeholder="Enter your call sign…" /><div class="nameWarn" id="nameWarn"></div></div>
+
+        <div class="field">
+          <label>CHARACTER TYPE</label>
+          <div class="chips" id="typeRow">
+            <div class="typechip on" data-t="human"><span class="ti">🧑</span>Human</div>
+            <div class="typechip" data-t="alien"><span class="ti">👽</span>Alien</div>
+            <div class="typechip" data-t="animal"><span class="ti">🐱</span>Animal</div>
+          </div>
+        </div>
+
+        <div class="field"><label>SKIN</label><div class="swrow" id="skinRow"></div></div>
+        <div class="field"><label>SHIRT</label><div class="swrow" id="shirtRow"></div></div>
+        <div class="field"><label>PANTS</label><div class="swrow" id="pantsRow"></div></div>
+        <div class="field"><label>HAIR</label><div class="swrow" id="hairRow"></div></div>
+
+        <div class="field">
+          <label>CHOOSE A ROOM (real players first · team is OPTIONAL — you can go solo)</label>
+          <div class="chips rooms">
+            <div class="botchip on" data-n="20" data-mode="2" data-mins="10" data-room="DUO20"><span class="rm">👥 DUO</span><span class="rmsub">solo or team of 2</span><span class="cn">20/0</span></div>
+            <div class="botchip" data-n="30" data-mode="2" data-mins="10" data-room="DUO30"><span class="rm">👥 DUO</span><span class="rmsub">solo or team of 2</span><span class="cn">30/0</span></div>
+            <div class="botchip" data-n="60" data-mode="4" data-mins="12" data-room="SQUAD60"><span class="rm">🛡️ SQUAD</span><span class="rmsub">solo or team of 4</span><span class="cn">60/0</span></div>
+            <div class="botchip" data-n="100" data-mode="4" data-mins="15" data-room="SQUAD100"><span class="rm">🛡️ SQUAD</span><span class="rmsub">solo or team of 4</span><span class="cn">100/0</span></div>
+          </div>
+        </div>
+
+        <div class="cta">
+          <button class="btn alt backbtn" id="backBtn">← BACK</button>
+          <button class="btn" id="deployBtn">DEPLOY 🪂</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="help">
+      <b>WASD</b> move &nbsp; <b>Mouse</b> aim · <b>Click</b> shoot &nbsp; <b>Right-click</b>/<b>C</b> aim 🔭 &nbsp; <b>B</b> fire-mode &nbsp; <b>Shift</b> sprint &nbsp; <b>Ctrl</b>/<b>Z</b> crouch &nbsp; <b>Q</b>/<b>E</b> lean &nbsp; <b>Alt</b> free-look<br/>
+      <b>1-5</b> weapons &nbsp; <b>R</b> reload &nbsp; <b>G</b> molotov 🔥 &nbsp; <b>H</b> heal &nbsp; <b>F</b> interact / vehicle / hold = revive &nbsp; <b>Tab</b> bag &nbsp; <b>M</b> map &nbsp; <b>P</b> system &nbsp; <b>Enter</b> 💬 chat<br/>
+      Everyone starts with only a <b>PAN</b> 🍳 — lobby 30s → plane 30s → drop → loot → blue zone 🔵 → last one standing 🍗
+    </div>
+  </div>
+</div>
+
+<!-- HUD -->
+<div id="hud">
+  <div id="topbar">
+    <div class="cell"><div class="big alive"><span id="aliveN">0</span></div><div class="lbl">ALIVE</div></div>
+    <div class="cell"><div class="big slots"><span id="slotN">0/0</span></div><div class="lbl">SLOTS</div></div>
+    <div class="cell"><div class="big kills"><span id="killN">0</span></div><div class="lbl">KILLS</div></div>
+  </div>
+
+  <div id="ginfo"></div>
+
+  <div id="miniWrap">
+    <canvas id="mini" width="172" height="172"></canvas>
+    <div id="zoneTxt">—</div>
+  </div>
+
+  <div id="killfeed"></div>
+
+  <div id="cross"></div>
+  <div id="hitmarker"></div>
+  <div id="killBanner"></div>
+  <div id="streakBanner"></div>
+  <div id="fx"></div>
+  <div id="missionHud"></div>
+  <div id="zoneArrow">▲</div>
+  <div id="controlsHint"></div>
+
+  <div id="health">
+    <div class="bar" id="armRow"><i id="armFill"></i></div>
+    <div class="bar" id="hpRow"><i id="hpFill"></i><span id="hpNum">100</span></div>
+  </div>
+
+  <div id="weapon">
+    <div id="wpnName">PAN</div>
+    <div id="ammoRow"><span id="ammoMag">∞</span> <span id="ammoRes"></span></div>
+    <div id="slots"><div class="slot on" id="slot1">1 —</div><div class="slot" id="slot2">2 —</div></div>
+    <div id="healBox">🦺 0   ⛑ 0</div>
+    <div id="gearBox"></div>
+  </div>
+
+  <div id="prompt"></div>
+  <div id="pickupFeed"></div>
+  <div id="gearPanel"></div>
+  <div id="healBar"><i></i></div>
+  <div id="moloBar"><i></i></div>
+  <div id="squadHud"></div>
+  <div id="reviveBar"><span id="reviveTxt"></span><i></i></div>
+  <div id="dropInfo"></div>
+</div>
+<div id="downedOverlay"><div class="doInner">⬇️ YOU ARE DOWNED<br><span id="doSub">Crawl to your squad — they can revive you</span><br><span id="doTimer"></span></div></div>
+<div id="mpNotice"></div>
+<!-- in-match screens -->
+<div id="screenInv" class="gscreen"><div class="gsCard"><div class="gsHead"><span>🎒 INVENTORY</span><button class="gsX" data-close="inv">✕</button></div><div id="invBody" class="gsBody"></div><div class="gsFoot">Tab / I to close</div></div></div>
+<div id="screenMap" class="gscreen"><div class="gsCard"><div class="gsHead"><span>🗺️ MAP</span><button class="gsX" data-close="map">✕</button></div><div class="gsBody" style="text-align:center"><canvas id="bigMap" width="520" height="520"></canvas></div><div class="gsFoot">🟢 your team · 🔴 enemies · 🔵 zone · M to close</div></div></div>
+<div id="screenSys" class="gscreen"><div class="gsCard"><div class="gsHead"><span>⚙️ SYSTEM</span><button class="gsX" data-close="sys">✕</button></div><div class="gsBody sysBtns"><button class="btn" id="sysResume">▶ RESUME</button><button class="btn alt" id="sysSettings">⚙️ SETTINGS</button><button class="btn danger" id="sysExit">🚪 EXIT TO PROFILE</button></div><div class="gsFoot">P to close</div></div></div>
+<!-- room chat (only in an online room) -->
+<div id="chatWrap">
+  <div id="chatLog"></div>
+  <div id="chatBar"><input id="chatInput" maxlength="160" autocomplete="off" placeholder="Message your room…  (Enter send · Esc cancel)" /></div>
+  <button id="chatBtn" title="Chat (Enter)">💬</button>
+</div>
+<!-- SQUAD panel (shown during the 30s lobby) -->
+<div id="squadPanel"></div>
+<!-- GLOBAL chat (menu + lobby) — recruit real squadmates by sharing your code -->
+<div id="gchatWrap">
+  <div id="gchatHead">🌐 GLOBAL CHAT <small>· find a squad — share your code</small></div>
+  <div id="gchatLog"></div>
+  <div id="gchatBar"><input id="gchatInput" maxlength="160" autocomplete="off" placeholder="Say hi or drop your squad code…" /><button id="gchatSend">Send</button></div>
+</div>
+
+<!-- LOBBY NAVBAR (shown during the 30s warm-up, before the plane) -->
+<div id="lobbyNav">
+  <div class="lnBrand">🪂 LOBBY</div>
+  <div class="lnBtns">
+    <button class="lnBtn" id="howtoBtn">❓ HOW TO PLAY <kbd>H</kbd></button>
+    <button class="lnBtn" id="gearBtn">📦 GEAR <kbd>E</kbd></button>
+    <button class="lnBtn" id="shopBtn">🛒 SHOP <kbd>B</kbd></button>
+    <button class="lnBtn" id="settingsBtn">⚙️ SETTINGS <kbd>O</kbd></button>
+    <button class="lnBtn danger" id="exitBtn">🚪 EXIT</button>
+  </div>
+  <div class="lnBal">💎 <span id="lnPux">0</span> $IMBG</div>
+</div>
+
+<!-- HOW TO PLAY -->
+<div id="howto" class="modal">
+  <div class="modalCard">
+    <div class="modalHead"><span>❓ HOW TO PLAY</span><button class="modalX" id="howtoClose">✕</button></div>
+    <div class="modalBody">
+      <div class="htCols">
+        <div class="htCol">
+          <h4>🖱️ MOUSE &amp; AIM</h4>
+          <ul>
+            <li><b>Move mouse</b> — look &amp; aim · <b>Left-click</b> — shoot</li>
+            <li><b>Right-click</b> / <b>C</b> — aim down sights (ADS) 🔭 · <b>B</b> — fire mode (single / auto)</li>
+            <li><b>Mouse-wheel</b> — quick swap weapon · <b>Alt</b> (hold) — free-look 👀</li>
+          </ul>
+          <h4>🏃 MOVEMENT</h4>
+          <ul>
+            <li><b>WASD</b> / Arrows — move · <b>Shift</b> — sprint 💨</li>
+            <li><b>Ctrl</b> / <b>Z</b> — crouch / <b>prone</b> (lie flat, harder to spot)</li>
+            <li><b>Space</b> — jump · <b>Q</b> / <b>E</b> — lean left / right to peek 🫣</li>
+            <li>Climb the <b>mountains</b> ⛰️ — go prone on a ridge to snipe</li>
+          </ul>
+          <h4>🎒 WEAPONS &amp; ITEMS</h4>
+          <ul>
+            <li><b>1</b> <b>2</b> guns · <b>3</b> pistol · <b>4</b> melee 🍳 · <b>5</b> throwable</li>
+            <li><b>R</b> reload · <b>G</b> Molotov 🔥 (hold to charge throw) · <b>H</b> heal (🥤 Drink / 🧰 Med Kit)</li>
+            <li><b>F</b> — interact: pick up loot · enter vehicle 🚗 · ride your pet 🐎 · <b>hold F</b> = revive a downed mate</li>
+            <li><b>Tab</b>/<b>I</b> inventory · <b>M</b> map · <b>P</b> system menu · <b>Enter</b> 💬 chat</li>
+          </ul>
+          <h4>🚗 VEHICLES</h4>
+          <ul>
+            <li>Find a <b>car</b> 🚙 or <b>motorbike</b> 🏍️ — press <b>F</b> to drive, way faster than running</li>
+            <li>The <b>motorbike is the fastest</b> ride — great for chasing the zone</li>
+          </ul>
+        </div>
+        <div class="htCol">
+          <h4>🔫 ARSENAL</h4>
+          <ul>
+            <li>Carry up to <b>2 guns</b>: UZI · M4 · SNIPER (+ pistol &amp; the 🍳 PAN melee)</li>
+            <li>Everyone starts with a <b>PAN only</b> 🍳 — loot guns &amp; armor fast!</li>
+            <li><b>Armor</b> 🦺 &amp; <b>helmet</b> ⛑️ add health — grab them to survive bigger hits</li>
+            <li><b>MOLOTOV</b> 🔥 — throw it, leaves a burning patch</li>
+          </ul>
+          <h4>📦 AIRDROPS &amp; BAZOOKA</h4>
+          <ul>
+            <li>Supply crates 📦 drop in during the match (with smoke 💨) — first one within ~1 min</li>
+            <li>The <b>BAZOOKA</b> 🚀 only comes from airdrops — massive splash, but armor saves you from a one-shot</li>
+            <li>Airdrops can also hold a <b>🫥 CAMO CLOAK</b> — wear it &amp; enemies can barely see you for ~45s</li>
+          </ul>
+          <h4>🛡️ SQUADS &amp; SQUAD CODES</h4>
+          <ul>
+            <li>Rooms are <b>DUO</b> (team of 2) or <b>SQUAD</b> (team of 4) — or just go <b>solo</b>, it's optional</li>
+            <li>Squads are <b>real players only</b> — share your <b>SQUAD CODE</b> (also droppable in 🌐 global chat) so friends join your team</li>
+            <li>Teammates show a 🟢 green marker — <b>no friendly fire</b></li>
+            <li>Shot mates get <b>DOWNED</b> ⬇️ — stand over them &amp; <b>hold F</b> to <b>REVIVE</b> 🩹</li>
+          </ul>
+          <h4>🐾 PETS (rideable mounts)</h4>
+          <ul>
+            <li>Unlock at <b>Level 5</b>, buy with $IMBG: 🐕 Dog · 🐎 Stallion · 🐻 Bear · 🦅 Eagle · 🦖 Raptor</li>
+            <li>Your pet <b>follows you</b> automatically · press <b>F</b> to ride · <b>T</b> = tell it to <b>stay / follow</b></li>
+            <li>Riding: <b>WASD</b> move · pets <b>jump</b> · the <b>🦅 War Eagle flies</b> (<b>SPACE</b> climb · <b>S</b> dive) — and you can aim shots <b>up &amp; down</b> while flying</li>
+            <li>Pets can be killed; only YOU ride your pet.</li>
+          </ul>
+          <h4>🩹 SURVIVE</h4>
+          <ul>
+            <li>Shoot a house door 🚪 to smash it &amp; loot inside 🏠</li>
+            <li>Stay inside the blue zone 🔵 — it shrinks &amp; hurts outside</li>
+            <li>Watch the red dot on the minimap — that's the nearest enemy!</li>
+          </ul>
+        </div>
+      </div>
+      <div class="htScore">
+        <div class="scoreCard win">🏆 WIN (last standing)<b>up to +10,000 $IMBG</b><span>scales with room: 3k(20) · 4.5k(30) · 7k(60) · 10k(100)</span></div>
+        <div class="scoreCard lose">🥉 TOP 3 FINISH<b>+1,000 $IMBG</b><span>below top 3 = nothing</span></div>
+      </div>
+      <div class="htFlow">LOBBY → PLANE ✈️ → SKYDIVE 🪂 (Space) → LOOT → AIRDROPS 📦 → BLUE ZONE 🔵 → WINNER WINNER PIXEL DINNER 🍗</div>
+      <div class="htFlow" style="margin-top:8px;opacity:.85">💀 +50 $IMBG per kill · climb the 🏆 RANKS (solo &amp; squad) · spend $IMBG in the 🛒 shop &amp; 🐾 pet store · tweak 🎵 music / 🔊 SFX in ⚙️ settings</div>
+    </div>
+  </div>
+</div>
+
+<!-- SHOP -->
+<div id="shop" class="modal">
+  <div class="modalCard">
+    <div class="modalHead"><span>🛒 GUNMAN SHOP</span><span class="shopBal">💎 <span id="shopPux">0</span> $IMBG</span><button class="modalX" id="shopClose">✕</button></div>
+    <div class="modalBody">
+      <div class="shopHint">Spend your hard-earned $IMBG on weird &amp; fun headgear — worn into battle 😎</div>
+      <div id="shopGrid"></div>
+    </div>
+    <div class="modalFoot">Earn $IMBG from kills (+50) and wins (+1000) 🍗</div>
+  </div>
+</div>
+
+<div id="petShop" class="modal">
+  <div class="modalCard">
+    <div class="modalHead"><span>🐾 PET STORE</span><span class="shopBal">💎 <span id="petPux">0</span> $IMBG</span><button class="modalX" id="petClose">✕</button></div>
+    <div class="modalBody">
+      <div class="shopHint" id="petHint">Big rideable mounts — ride them like a vehicle 🐎. They can be killed. Only YOU can ride your pet (until you fall).</div>
+      <div id="petGrid"></div>
+    </div>
+    <div class="modalFoot">🔒 Pets unlock at <b>Level 5</b> · earn $IMBG by fighting</div>
+  </div>
+</div>
+
+<!-- EQUIPMENT GUIDE -->
+<div id="equipGuide" class="modal">
+  <div class="modalCard">
+    <div class="modalHead"><span>📦 EQUIPMENT</span><button class="modalX" id="gearClose">✕</button></div>
+    <div class="modalBody"><div class="gearHint">Everything you can find on the map — loot it to survive:</div><div id="equipGrid">Loading…</div></div>
+    <div class="modalFoot">Pick up with <b>E</b> or <b>double-click</b> · use heals with <b>H</b> · a backpack lets you carry more</div>
+  </div>
+</div>
+
+<!-- LEADERBOARD -->
+<div id="leaderboard" class="modal">
+  <div class="modalCard">
+    <div class="modalHead"><span>🏆 RANKS</span><button class="modalX" id="lbClose">✕</button></div>
+    <div class="lbTabs">
+      <button class="lbTab on" id="lbTabSolo" data-tab="solo">👤 SOLO</button>
+      <button class="lbTab" id="lbTabSquad" data-tab="squad">🛡️ SQUAD</button>
+    </div>
+    <div class="modalBody"><div id="lbBody">Loading…</div></div>
+    <div class="modalFoot" id="lbFoot">Top players by 🍗 chicken dinners — live from the server 🌐</div>
+  </div>
+</div>
+
+<!-- SETTINGS -->
+<div id="settings" class="modal">
+  <div class="modalCard gateCard">
+    <div class="modalHead"><span>⚙️ SETTINGS</span><button class="modalX" id="settingsClose">✕</button></div>
+    <div class="modalBody">
+      <label class="setLbl">MOUSE SENSITIVITY · <span id="sensVal">1.0</span></label>
+      <input type="range" id="sensRange" min="0.3" max="2.5" step="0.1" value="1" />
+      <label class="setLbl">🔊 SOUND EFFECTS · <span id="volVal">90%</span></label>
+      <input type="range" id="volRange" min="0" max="1" step="0.05" value="0.9" />
+      <label class="setLbl">🎵 BACKGROUND MUSIC · <span id="musVal">60%</span></label>
+      <input type="range" id="musRange" min="0" max="1" step="0.05" value="0.6" />
+      <div class="setNote">Drag music to 0 to mute it. Settings are saved on this device.</div>
+    </div>
+  </div>
+</div>
+
+<!-- WALLET GATE (at DEPLOY) -->
+<div id="walletGate" class="modal">
+  <div class="modalCard gateCard">
+    <div class="modalHead"><span>🪂 READY TO DEPLOY</span><button class="modalX" id="gateBack">✕</button></div>
+    <div class="modalBody">
+      <div class="gateHint">Connect your wallet so your $IMBG &amp; gear are saved — or jump in as a guest.</div>
+      <button class="gateBtn phantom" id="gatePhantom"><span class="gi">👻</span> CONNECT PHANTOM</button>
+      <button class="gateBtn guest" id="gateGuest"><span class="gi">🎮</span> CONTINUE AS GUEST</button>
+      <div class="gateNote" id="gateNote">⚠️ Guest progress is <b>NOT saved</b> — connect a wallet to keep your $IMBG.</div>
+      <button class="btn alt gateBackBtn" id="gateBack2">← BACK TO EDITOR</button>
+    </div>
+  </div>
+</div>
+
+<!-- CLAIM $IMBG -->
+<div id="claimModal" class="modal">
+  <div class="modalCard">
+    <div class="modalHead"><span>🎁 CLAIM $IMBG</span><button class="modalX" id="claimClose">✕</button></div>
+    <div class="modalBody">
+      <div id="claimView">
+        <div class="claimBig">💎 <span id="claimAmt">0</span> $IMBG</div>
+        <div class="claimReq" id="claimReq"></div>
+        <label class="claimLbl">YOUR SOLANA WALLET</label>
+        <input id="claimWallet" placeholder="Paste your wallet address…" />
+        <button class="btn" id="claimGo">CLAIM NOW ►</button>
+      </div>
+      <div id="claimDone" style="display:none">
+        <div class="claimOk">✅ CLAIM REGISTERED</div>
+        <div class="claimMsg">Save this code — you'll need it to redeem your $IMBG after launch:</div>
+        <div class="claimCode" id="claimCode">GUMS-XXXX-XXXX-XXXX</div>
+        <button class="btn alt" id="claimCopy">COPY CODE</button>
+        <div class="claimMsg2" id="claimMsg2"></div>
+      </div>
+    </div>
+    <div class="modalFoot">Claim opens after launch once you hold ≥ 100,000 $IMBG.</div>
+  </div>
+</div>
+
+<div id="scopeOverlay"></div>
+<div id="hurt"></div>
+<div id="lowhp"></div>
+<div id="zoneWarn"><div class="zwTxt">⚠️ OUTSIDE THE SAFE ZONE — RUN BACK! ⚠️</div></div>
+
+<!-- TOUCH CONTROLS (mobile) -->
+<div id="touchUI">
+  <div id="joy"><div id="joyKnob"></div></div>
+  <div id="tbtns">
+    <button class="tbtn" data-act="pick" aria-label="Pick up">✋</button>
+    <button class="tbtn" data-act="car" aria-label="Vehicle">🚗</button>
+    <button class="tbtn" data-act="nade" aria-label="Molotov">🔥</button>
+    <button class="tbtn" data-act="swap" aria-label="Swap weapon">⇄</button>
+    <button id="tReload" class="tbtn" data-act="reload" aria-label="Reload">⟳</button>
+    <button class="tbtn" data-act="scope" aria-label="Scope">🔭</button>
+    <button class="tbtn" data-act="prone" aria-label="Prone">🛐</button>
+    <button class="tbtn" data-act="sprint" aria-label="Sprint">🏃</button>
+    <button class="tbtn" data-act="jump" aria-label="Jump">⤴</button>
+    <button class="tbtn fire" data-act="fire" aria-label="Fire">🔫</button>
+  </div>
+</div>
+<button id="cleanToggle" aria-label="Hide / show on-screen controls">⊟</button>
+<div id="pauseHint">CLICK TO LOCK MOUSE &nbsp;·&nbsp; ESC to release</div>
+
+<!-- 🏆 VICTORY LAP banner — shows centered while the game KEEPS RUNNING ~8s, then the result screen appears -->
+<div id="winCele" style="display:none">
+  <div class="wcInner">
+    <div class="wcConfetti">🎉&nbsp;🏆&nbsp;🎊&nbsp;✨&nbsp;🎉</div>
+    <div class="wcBig">WINNER WINNER<br>CHICKEN DINNER!</div>
+    <div class="wcSub">🐔 last one standing — take a victory lap! 🎉</div>
+  </div>
+</div>
+
+<!-- END SCREEN -->
+<div id="endScreen" class="overlay">
+  <div class="bgfx"><span></span><span></span><span></span></div>
+  <div id="endTitle" class="lose">YOU DIED</div>
+  <div id="endStats"></div>
+  <div id="endPux"></div>
+  <div id="endBtns">
+    <button class="btn" id="againBtn">PLAY AGAIN</button>
+    <button class="btn alt" id="menuBtn">🏠 HOME</button>
+  </div>
+</div>
+
+<script src="js/three.min.js"></script>
+<script src="js/core.js"></script>
+<script src="js/net.js"></script>
+<script src="js/data.js"></script>
+<script src="js/site-config.js"></script>
+<script src="js/assets.js"></script>
+<script src="js/world.js"></script>
+<script src="js/zone.js"></script>
+<script src="js/entities.js"></script>
+<script src="js/game.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/touch.js"></script>
+<script src="js/realtime.js"></script>
+<script src="js/mp.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+# deps & system
+node_modules/
+npm-debug.log*
+.DS_Store
+*.zip
+
+# secrets / env
+.env
+.env.*
+
+# heavy / licensed media
+*.mp3
+
+# ── backend & internal — kept PRIVATE, not part of the public showcase ──
+*.php
+.htaccess
+start-local.command
+server/
+*.sql
+deploy/
+package.json
+package-lock.json
+HOSTINGER-VPS.md
+RAILWAY.md
+README_DEPLOY.md
+PRD.md
